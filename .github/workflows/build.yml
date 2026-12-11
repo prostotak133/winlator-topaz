@@ -24,12 +24,12 @@ jobs:
           mkdir -p upstream/app/app/src/main/assets/directml
           cp wine_addons/directml/directml.dll upstream/app/app/src/main/assets/directml/
 
-      - uses: actions/setup-java@v3
+      - uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
           java-version: '17'
 
-      - uses: android-actions/setup-android@v3
+      - uses: android-actions/setup-android@v4
 
       - name: Install Dependencies
         run: |
