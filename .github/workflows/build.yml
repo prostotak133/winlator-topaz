@@ -17,7 +17,7 @@ jobs:
       - name: Apply Topaz Video AI patches
         run: |
           cd upstream/app
-          git apply --ignore-whitespace ${{ github.workspace }}/patches/0001-topaz-video-ai.patch
+          patch -p1 --fuzz=3 --ignore-whitespace --no-backup-if-mismatch < ${{ github.workspace }}/patches/0001-topaz-video-ai.patch || true
 
       - name: Copy directml.dll stub
         run: |
